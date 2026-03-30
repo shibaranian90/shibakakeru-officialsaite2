@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【公式】四葉カケル オフィシャルサイト</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome (最新の6.5.1) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Teko:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        tech: ['"Teko"', 'sans-serif'],
+                    },
+                    colors: {
+                        vtuber: {
+                            primary: '#8b5cf6',
+                            secondary: '#c4b5fd',
+                            accent: '#6d28d9',
+                            dark: '#0f172a',
+                            darker: '#020617',
+                            light: '#f8fafc',
+                            surface: '#ffffff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-gradient {
+            background: linear-gradient(135deg, #8b5cf6, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-dots {
+            background-image: radial-gradient(#c4b5fd 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: -12px -12px;
+        }
+        .clip-diagonal {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+        }
+        .clip-diagonal-reverse {
+            clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%, 0 30px);
+        }
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+        }
+
+        /* --- 波のアニメーション設定 --- */
+        .waves-container {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            margin-top: -100px;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 30;
+        }
+
+        .waves {
+            position: relative;
+            width: 100%;
+            height: 100px;
+        }
+
+        .parallax > use {
+            animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+        }
+        .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; }
+        .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+        .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; }
+        .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
+
+        @keyframes move-forever {
+            0% { transform: translate3d(-90px, 0, 0); }
+            100% { transform: translate3d(85px, 0, 0); }
+        }
+
+        .waves-container.reverse {
+            margin-top: 0;
+            margin-bottom: -100px;
+            transform: rotate(180deg);
+        }
+
+        /* ヒーロー背景画像の設定 */
+        #hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            transition: opacity 1.5s ease-in-out;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-vtuber-light text-slate-800 font-sans antialiased selection:bg-vtuber-primary selection:text-white overflow-x-hidden">
+
+    <!-- ナビゲーションバー -->
+    <header class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-tech text-3xl font-bold tracking-widest text-vtuber-dark">
+                        SHIBA <span class="text-vtuber-primary">KAKERU</span>
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8 items-center font-tech text-xl">
+                    <a href="#news" class="text-slate-500 hover:text-vtuber-primary transition tracking-wider">NEWS</a>
+                    <a href="#schedule" class="text-slate-500 hover:text-vtuber-primary transition tracking-wider">SCHEDULE</a>
+                    <a href="#about" class="text-slate-500 hover:text-vtuber-primary transition tracking-wider">PROFILE</a>
+                    <div class="flex space-x-5 pl-6 border-l border-slate-200">
+                        <a href="https://x.com/shiba_kakeru90" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-vtuber-dark transition text-lg" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://www.youtube.com/@shibakakeru" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#FF0000] transition text-lg" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://note.com/shibakakeru90" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#24be3d] transition text-lg" title="note"><i class="fa-solid fa-pen-nib"></i></a>
+                    </div>
+                </nav>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-vtuber-dark hover:text-vtuber-primary focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 absolute w-full shadow-2xl">
+            <div class="px-4 pt-2 pb-6 space-y-1 font-tech text-xl tracking-wider">
+                <a href="#news" class="block px-3 py-3 text-slate-600 hover:text-vtuber-primary hover:bg-slate-50 border-b border-slate-100">NEWS</a>
+                <a href="#schedule" class="block px-3 py-3 text-slate-600 hover:text-vtuber-primary hover:bg-slate-50 border-b border-slate-100">SCHEDULE</a>
+                <a href="#about" class="block px-3 py-3 text-slate-600 hover:text-vtuber-primary hover:bg-slate-50">PROFILE</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション (背景全面画像・左寄せレイアウト) -->
+    <section class="relative min-h-screen flex items-center overflow-hidden bg-vtuber-darker">
+        <!-- スプレッドシート連動背景 -->
+        <div id="hero-bg"></div>
+        <!-- 読みやすさのためのオーバーレイ -->
+        <div class="absolute inset-0 z-10 bg-gradient-to-r from-vtuber-darker/90 via-vtuber-darker/50 to-transparent"></div>
+        <div class="absolute inset-0 z-10 cyber-grid opacity-20 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full pt-20">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-vtuber-primary text-white text-xs font-bold tracking-widest mb-8 clip-diagonal-reverse">
+                    <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                    投資家ギャンブラー
+                </div>
+                <h1 class="font-black mb-10 leading-tight text-white">
+                    <span class="text-3xl sm:text-5xl block mb-4 opacity-90">こんちラニアン！</span>
+                    <span class="text-7xl sm:text-9xl text-gradient tracking-tighter drop-shadow-2xl">四葉カケル</span>
+                </h1>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mt-12">
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@shibakakeru" target="_blank" rel="noopener noreferrer" class="px-6 py-5 bg-white/10 hover:bg-vtuber-primary backdrop-blur-md text-white font-bold border border-white/20 hover:border-vtuber-primary shadow-lg transition-all duration-300 flex items-center justify-between clip-diagonal-reverse group">
+                        <div class="flex flex-col items-start">
+                            <span class="text-[10px] opacity-70 mb-0.5 group-hover:opacity-100 transition-opacity">ライブ配信・動画投稿</span>
+                            <span class="text-xl">YouTube</span>
+                        </div>
+                        <i class="fa-brands fa-youtube text-2xl text-[#FF0000] group-hover:text-white group-hover:scale-110 transition-all"></i>
+                    </a>
+                    <!-- X -->
+                    <a href="https://x.com/shiba_kakeru90" target="_blank" rel="noopener noreferrer" class="px-6 py-5 bg-white/10 hover:bg-vtuber-primary backdrop-blur-md text-white font-bold border border-white/20 hover:border-vtuber-primary shadow-lg transition-all duration-300 flex items-center justify-between clip-diagonal-reverse group">
+                        <div class="flex flex-col items-start">
+                            <span class="text-[10px] opacity-70 mb-0.5 group-hover:opacity-100 transition-opacity">SNS</span>
+                            <span class="text-xl">X</span>
+                        </div>
+                        <i class="fa-brands fa-x-twitter text-2xl group-hover:scale-110 transition-transform"></i>
+                    </a>
+                    <!-- note -->
+                    <a href="https://note.com/shibakakeru90" target="_blank" rel="noopener noreferrer" class="px-6 py-5 bg-white/10 hover:bg-vtuber-primary backdrop-blur-md text-white font-bold border border-white/20 hover:border-vtuber-primary shadow-lg transition-all duration-300 flex items-center justify-between clip-diagonal-reverse group">
+                        <div class="flex flex-col items-start">
+                            <span class="text-[10px] opacity-70 mb-0.5 group-hover:opacity-100 transition-opacity">投資ブログ</span>
+                            <span class="text-xl">note</span>
+                        </div>
+                        <i class="fa-solid fa-pen-nib text-2xl text-[#24be3d] group-hover:text-white group-hover:scale-110 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ヒーロー下部の波 -->
+        <div class="waves-container absolute bottom-0 left-0 w-full">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs>
+                    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                </defs>
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(139, 92, 246, 0.3)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(139, 92, 246, 0.2)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(139, 92, 246, 0.1)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="#f8fafc" />
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ニュースセクション -->
+    <section id="news" class="py-24 relative bg-vtuber-light z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex flex-col items-center mb-16">
+                <h2 class="font-tech text-5xl md:text-6xl font-bold text-vtuber-dark tracking-wider">NEWS</h2>
+                <div class="w-12 h-1 bg-vtuber-primary mt-4"></div>
+            </div>
+            <div id="news-container" class="grid md:grid-cols-3 gap-8"></div>
+        </div>
+
+        <div class="waves-container reverse absolute bottom-0 left-0 w-full">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(15, 23, 42, 0.3)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(15, 23, 42, 0.2)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(15, 23, 42, 0.1)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="#0f172a" />
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 配信スケジュール -->
+    <section id="schedule" class="py-32 relative bg-vtuber-dark text-white bg-dots">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col items-center mb-16">
+                <h2 class="font-tech text-5xl md:text-6xl font-bold tracking-wider">SCHEDULE</h2>
+                <div class="w-12 h-1 bg-vtuber-primary mt-4"></div>
+            </div>
+            <div id="schedule-container" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3"></div>
+        </div>
+
+        <div class="waves-container absolute bottom-0 left-0 w-full">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(139, 92, 246, 0.3)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(139, 92, 246, 0.2)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(139, 92, 246, 0.1)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="#f8fafc" />
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- プロフィールセクション -->
+    <section id="about" class="py-24 relative bg-vtuber-light z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex flex-col items-center mb-16">
+                <h2 class="font-tech text-5xl md:text-6xl font-bold text-vtuber-dark tracking-wider">PROFILE</h2>
+                <div class="w-12 h-1 bg-vtuber-primary mt-4"></div>
+            </div>
+            <div class="bg-white p-8 md:p-12 border border-slate-200 shadow-sm relative clip-diagonal-reverse z-10">
+                <div class="absolute top-0 left-0 w-2 h-16 bg-vtuber-primary"></div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-vtuber-dark flex items-center gap-3">
+                            <span class="text-vtuber-primary font-tech text-2xl">01</span> DATA
+                        </h3>
+                        <ul class="space-y-4 text-slate-600 text-sm md:text-base">
+                            <li class="flex border-b border-slate-100 pb-3">
+                                <span class="w-28 text-slate-400 font-bold tracking-widest text-xs mt-1">NAME</span>
+                                <span class="font-bold text-vtuber-dark text-lg">四葉カケル (Shiba Kakeru)</span>
+                            </li>
+                            <li class="flex border-b border-slate-100 pb-3">
+                                <span class="w-28 text-slate-400 font-bold tracking-widest text-xs mt-1">AGE</span>
+                                <span class="font-bold text-vtuber-dark">25歳</span>
+                            </li>
+                            <li class="flex border-b border-slate-100 pb-3">
+                                <span class="w-28 text-slate-400 font-bold tracking-widest text-xs mt-1">BIRTHDAY</span>
+                                <span class="font-bold text-vtuber-dark">10月31日</span>
+                            </li>
+                            <li class="flex border-b border-slate-100 pb-3">
+                                <span class="w-28 text-slate-400 font-bold tracking-widest text-xs mt-1">JOB</span>
+                                <span class="font-bold text-vtuber-dark">社畜（建築CADオペ）</span>
+                            </li>
+                            <li class="flex border-b border-slate-100 pb-3">
+                                <span class="w-28 text-slate-400 font-bold tracking-widest text-xs mt-1">LIKES</span>
+                                <span class="font-bold text-vtuber-dark">投資、ゲーム、ポメラニアン</span>
+                            </li>
+                            <li class="flex border-b border-slate-100 pb-3">
+                                <span class="w-28 text-slate-400 font-bold tracking-widest text-xs mt-1">CREATOR</span>
+                                <span class="font-bold text-vtuber-dark">成宮もも</span>
+                            </li>
+                            <li class="flex border-b border-slate-100 pb-3">
+                                <span class="w-28 text-slate-400 font-bold tracking-widest text-xs mt-1">DREAM</span>
+                                <span class="font-bold text-vtuber-dark flex flex-col gap-1">
+                                    <span>① 資産１０億円</span>
+                                    <span>② １０万人のインフルエンサー</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-vtuber-dark flex items-center gap-3">
+                            <span class="text-vtuber-primary font-tech text-2xl">02</span> HASHTAGS & MARKS
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 p-5 border border-slate-100 flex flex-col group transition-colors hover:border-vtuber-primary/50">
+                                <span class="text-xs text-slate-400 font-bold tracking-widest mb-1">配信タグ</span>
+                                <span class="text-2xl font-bold text-vtuber-dark group-hover:text-vtuber-primary transition">#四葉観察</span>
+                            </div>
+                            <div class="bg-slate-50 p-5 border border-slate-100 flex flex-col group transition-colors hover:border-vtuber-primary/50">
+                                <span class="text-xs text-slate-400 font-bold tracking-widest mb-1">視聴者さん</span>
+                                <span class="text-2xl font-bold text-vtuber-dark group-hover:text-vtuber-primary transition">しばいぬ</span>
+                            </div>
+                            <div class="bg-slate-50 p-5 border border-slate-100 flex flex-col group transition-colors hover:border-vtuber-primary/50">
+                                <span class="text-xs text-slate-400 font-bold tracking-widest mb-1">ファンアート</span>
+                                <span class="text-2xl font-bold text-vtuber-dark group-hover:text-vtuber-primary transition">#しば設計図</span>
+                                <span class="text-[10px] text-slate-400 mt-2">※いただいた作品は活動で使用させていただく場合があります。</span>
+                            </div>
+                            <div class="bg-slate-50 p-5 border border-slate-100 flex flex-col group transition-colors hover:border-vtuber-primary/50">
+                                <span class="text-xs text-slate-400 font-bold tracking-widest mb-1">ファンマーク</span>
+                                <span class="text-2xl font-bold text-vtuber-dark group-hover:text-vtuber-primary transition">🍀🐶</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-vtuber-darker pt-16 pb-8 border-t-4 border-vtuber-primary relative overflow-hidden text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center">
+            <div class="font-tech text-4xl font-bold tracking-widest text-white mb-8">
+                SHIBA <span class="text-vtuber-primary">KAKERU</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 mb-12">
+                <a href="https://x.com/shiba_kakeru90" target="_blank" class="w-12 h-12 bg-slate-800/50 flex items-center justify-center text-slate-400 hover:bg-vtuber-primary hover:text-white transition-colors text-xl clip-diagonal-reverse border border-slate-700">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+                <a href="https://www.youtube.com/@shibakakeru" target="_blank" class="w-12 h-12 bg-slate-800/50 flex items-center justify-center text-slate-400 hover:bg-[#FF0000] hover:text-white transition-colors text-xl clip-diagonal-reverse border border-slate-700">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="https://note.com/shibakakeru90" target="_blank" class="w-12 h-12 bg-slate-800/50 flex items-center justify-center text-slate-400 hover:bg-[#24be3d] hover:text-white transition-colors text-xl clip-diagonal-reverse border border-slate-700">
+                    <i class="fa-solid fa-pen-nib"></i>
+                </a>
+            </div>
+            <div class="text-slate-500 font-tech text-xs tracking-widest">
+                &copy; 2026 SHIBA KAKERU OFFICIAL. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const SPREADSHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQoseNd80RLqFx0FK9e-htxw7aBmd1ibFHrNM17nKCeyNvhU6h1h6dhFTHci7IWbiyDHrB3qbpRfCgG/pub?gid=1597759285&single=true&output=csv'; 
+        const NEWS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQoseNd80RLqFx0FK9e-htxw7aBmd1ibFHrNM17nKCeyNvhU6h1h6dhFTHci7IWbiyDHrB3qbpRfCgG/pub?gid=331046277&single=true&output=csv'; 
+        const CHARACTER_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQoseNd80RLqFx0FK9e-htxw7aBmd1ibFHrNM17nKCeyNvhU6h1h6dhFTHci7IWbiyDHrB3qbpRfCgG/pub?gid=1166348495&single=true&output=csv'; 
+
+        const colorMap = {
+            'gray': 'bg-slate-700 text-slate-300',
+            'purple': 'bg-vtuber-primary/20 text-vtuber-secondary',
+            'accent': 'bg-vtuber-primary text-white'
+        };
+
+        function parseCSV(csvText) {
+            if (!csvText) return [];
+            const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== '');
+            return lines.slice(1).map(l => l.split(',').map(c => c.trim().replace(/^"(.*)"$/, '$1')));
+        }
+
+        async function updateHeroBackground() {
+            if (!CHARACTER_CSV_URL) return;
+            try {
+                const res = await fetch(CHARACTER_CSV_URL);
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                const text = await res.text();
+                const data = parseCSV(text);
+                
+                if (data && data.length > 0 && data[0][0]) {
+                    const imageUrl = data[0][0]; 
+                    if (imageUrl.startsWith('http')) {
+                        const bgElement = document.getElementById('hero-bg');
+                        bgElement.style.backgroundImage = `url('${imageUrl}')`;
+                        bgElement.style.opacity = '1';
+                    }
+                }
+            } catch (e) { 
+                console.error('Hero Background Load Error:', e); 
+            }
+        }
+
+        function renderSchedule(data) {
+            const container = document.getElementById('schedule-container');
+            if (!container) return;
+            let html = '';
+            data.forEach(cells => {
+                const [date, day, time, type, isOffStr, colorType] = cells;
+                const isOff = isOffStr?.toUpperCase() === 'TRUE';
+                const typeColor = colorMap[colorType?.toLowerCase()] || colorMap['gray'];
+                const highlightDay = (day === 'SAT' || day === 'SUN') ? 'text-vtuber-secondary' : 'text-slate-400 group-hover:text-white';
+
+                if (isOff) {
+                    html += `<div class="bg-slate-900/50 border border-slate-800 p-4 flex flex-col items-center justify-center opacity-70">
+                        <div class="text-sm text-slate-400 font-bold mb-1">${date || ''}</div>
+                        <div class="font-tech text-2xl text-slate-600 mb-1">${day}</div>
+                        <div class="text-xl font-bold mb-3 text-slate-500">${time}</div>
+                        <div class="text-xs font-bold bg-slate-800 text-slate-500 py-1 px-3 w-full text-center tracking-wider">${type}</div>
+                    </div>`;
+                } else {
+                    html += `<div class="bg-slate-800/80 border border-slate-700 p-4 flex flex-col items-center justify-center hover:border-vtuber-primary transition group relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-transparent group-hover:bg-vtuber-primary transition"></div>
+                        <div class="text-sm text-slate-400 font-bold mb-1">${date || ''}</div>
+                        <div class="font-tech text-2xl ${highlightDay} mb-1 transition">${day}</div>
+                        <div class="text-xl font-bold mb-3">${time}</div>
+                        <div class="text-xs font-bold ${typeColor} py-1 px-3 w-full text-center tracking-wider">${type}</div>
+                    </div>`;
+                }
+            });
+            container.innerHTML = html;
+        }
+
+        function renderNews(data) {
+            const container = document.getElementById('news-container');
+            if (!container) return;
+            let html = '';
+            data.forEach(cells => {
+                const [imageUrl, title, linkUrl, date, category] = cells;
+                html += `<a href="${linkUrl}" target="_blank" class="group block bg-white border border-slate-200 hover:border-vtuber-primary transition shadow-sm hover:shadow-xl">
+                    <div class="aspect-video bg-slate-100 relative overflow-hidden">
+                        <img src="${imageUrl}" alt="News" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-1 h-4 bg-vtuber-primary"></span>
+                            <span class="text-xs text-vtuber-primary font-bold tracking-widest">${category || 'NEWS'}</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-vtuber-dark group-hover:text-vtuber-primary transition line-clamp-2">${title}</h3>
+                        <p class="text-xs text-slate-400 font-tech tracking-wider">${date || ''}</p>
+                    </div>
+                </a>`;
+            });
+            container.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            if(btn && menu) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+            try {
+                const res = await fetch(SPREADSHEET_CSV_URL);
+                const text = await res.text();
+                renderSchedule(parseCSV(text));
+            } catch (e) { console.error('Schedule Load Error'); }
+
+            try {
+                const res = await fetch(NEWS_CSV_URL);
+                const text = await res.text();
+                renderNews(parseCSV(text));
+            } catch (e) { console.error('News Load Error'); }
+            
+            updateHeroBackground();
+        });
+    </script>
+</body>
+</html>
